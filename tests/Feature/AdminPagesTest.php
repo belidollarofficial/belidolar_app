@@ -371,6 +371,35 @@ class AdminPagesTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_edit_landing_seo_title_and_description(): void
+    {
+        $this->seed(ContentSeeder::class);
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->get('/admin/contents')
+            ->assertOk()
+            ->assertSee('Hero Banner')
+            ->assertSee('Judul SEO (Google)')
+            ->assertSee('Deskripsi SEO (Google)');
+
+        $this->actingAs($admin)->put(route('admin.contents.update'), [
+            'contents' => [
+                'hero' => [
+                    'seo_title' => 'Jasa Top Up PayPal Terbaik',
+                    'seo_description' => 'Deskripsi SEO baru untuk halaman utama.',
+                ],
+            ],
+        ])->assertSessionHas('success');
+
+        SiteContent::flush();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<title>Jasa Top Up PayPal Terbaik</title>', false)
+            ->assertSee('<meta name="description" content="Deskripsi SEO baru untuk halaman utama."', false)
+            ->assertSee('<meta property="og:title" content="Jasa Top Up PayPal Terbaik"', false);
+    }
+
     public function test_settings_page_shows_categories(): void
     {
         $this->seed(ContentSeeder::class);

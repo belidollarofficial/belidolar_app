@@ -17,8 +17,10 @@ class ContentDefaults
             'hero' => [
                 ['badge_rating', 'Badge Rating', 'text', '★ 4.9'],
                 ['badge_customers', 'Badge Pelanggan', 'text', '2K+ Pelanggan'],
-                ['title', 'Judul Utama', 'text', 'Jasa Pembayaran Digital'],
+                ['title', 'Judul Utama (H1)', 'text', 'Jasa Pembayaran Digital'],
                 ['title_highlight', 'Judul Sorotan (kuning)', 'text', 'All-in-One Terpercaya'],
+                ['seo_title', 'Judul SEO (Google)', 'text', 'Beli Dolar - Jasa Top Up & Pembayaran Digital Terpercaya'],
+                ['seo_description', 'Deskripsi SEO (Google)', 'textarea', 'Top Up Saldo PayPal, Convert USD ke IDR, dan Bayar Invoice PayPal dengan proses cepat, aman, dan transparan dari USD ke Rupiah.'],
                 ['description', 'Deskripsi Hero', 'textarea', 'Top Up Saldo PayPal, Convert USD ke IDR, dan Bayar Invoice PayPal dengan proses cepat, aman, dan transparan dari USD ke Rupiah.'],
                 ['cta_primary', 'Tombol Utama', 'text', 'Hubungi Kami'],
                 ['cta_secondary', 'Tombol Sekunder', 'text', 'Lihat Layanan'],

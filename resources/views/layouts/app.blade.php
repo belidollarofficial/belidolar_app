@@ -22,13 +22,31 @@
         $seoImage = $seoImage ?? null;
         $seoType = $seoType ?? 'website';
 
-        $pageTitle = $seoTitle ?? $pageTitles[$routeName] ?? $siteName;
-        $fullTitle = $routeName === 'beranda' && $seoTitle === null
-            ? $siteName.' - '.$pageTitle
-            : $pageTitle.' - '.$siteName;
-        $metaDescription = $seoDescription
-            ?? \App\Support\SiteContent::get('hero', 'description')
-            ?: 'Beli Dolar melayani top up saldo PayPal, convert USD ke IDR, dan pembayaran invoice PayPal dengan proses cepat, mudah, dan aman.';
+        $homeSeoTitle = \App\Support\SiteContent::get('hero', 'seo_title');
+        $homeSeoDescription = \App\Support\SiteContent::get('hero', 'seo_description');
+
+        $pageTitle = $seoTitle ?? (
+            $routeName === 'beranda' && filled($homeSeoTitle)
+                ? $homeSeoTitle
+                : ($pageTitles[$routeName] ?? $siteName)
+        );
+        $fullTitle = $seoTitle !== null
+            ? $seoTitle.' - '.$siteName
+            : ($routeName === 'beranda' ? $pageTitle : $pageTitle.' - '.$siteName);
+
+        $metaDescription = $seoDescription;
+
+        if (blank($metaDescription) && $routeName === 'beranda') {
+            $metaDescription = $homeSeoDescription;
+        }
+
+        if (blank($metaDescription)) {
+            $metaDescription = \App\Support\SiteContent::get('hero', 'description');
+        }
+
+        if (blank($metaDescription)) {
+            $metaDescription = 'Beli Dolar melayani top up saldo PayPal, convert USD ke IDR, dan pembayaran invoice PayPal dengan proses cepat, mudah, dan aman.';
+        }
         $canonical = url()->current();
         $ogImage = $seoImage ?? \App\Support\SiteContent::setting('seo.og_image');
         $structuredData = [
